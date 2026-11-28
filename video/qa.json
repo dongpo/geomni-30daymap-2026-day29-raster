@@ -1,0 +1,21 @@
+{
+  "seconds": 35,
+  "resolution": [
+    1680,
+    922
+  ],
+  "original_frame_resolution": [
+    1680,
+    857
+  ],
+  "encoded_fps": 30,
+  "capture_frames": 596,
+  "capture_method": "Timestamped actual browser screenshots during CUA UI operations; resampled to 30fps, no map frame synthesis",
+  "capture_average_fps": 17.02857142857143,
+  "max_capture_gap_s": 1.564,
+  "audio": "none; map has no audio",
+  "aspect_ratio": "1680x857 actual browser frames retained pixel-for-pixel; 65px caption/padding band, output 1680x922",
+  "decode": "PASS",
+  "sha256": "419923bbd4919dbd0d6a84dc9d81d377729ed3e3e9c1e742a93f15b275570ace",
+  "visual_review": "10 representative frames inspected: overview, regional zoom, cell readout, legend selection, scatter-to-map, return. No stretch or missing content. Screenshot capture averages17fps; short holds up to1.564s during UI actions, encoded30fps is not native30fps."
+}

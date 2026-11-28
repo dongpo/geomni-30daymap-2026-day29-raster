@@ -1,0 +1,67 @@
+[
+  {
+    "name": "GHSL population",
+    "year": 2020,
+    "url": "https://jrc-ghsl.s3.eu-central-1.amazonaws.com/ghs-pop/r2023a/54009/1000m/2020/GHS_POP_E2020_GLOBE_R2023A_54009_1000_V1_0.tif",
+    "file": "population-2020.tif",
+    "source_crs": "ESRI:54009",
+    "source_resolution": [
+      1000.0,
+      1000.0
+    ],
+    "source_nodata": -200.0,
+    "window": [
+      29087,
+      5772,
+      644,
+      560
+    ],
+    "source_bounds": [
+      -18041000.0,
+      -9000000.0,
+      18041000.0,
+      9000000.0
+    ],
+    "subset_bounds": [
+      11046000.0,
+      2668000.0,
+      11690000.0,
+      3228000.0
+    ],
+    "tags": {
+      "AREA_OR_POINT": "Area"
+    },
+    "sha256": "b409b847277f2f907d359f4f78c89a476d0332ca9b79bf3e2fb2792faea6eb62"
+  },
+  {
+    "name": "EOG VIIRS via OpenGeoHub",
+    "year": 2020,
+    "url": "https://zenodo.org/records/17057876/files/nightlights.average_viirs.v21_m_500m_s_20200101_20201231_go_epsg4326_v20250904.tif?download=1",
+    "file": "lights-global-2020.tif",
+    "source_resolution": [
+      0.00416666666666667,
+      0.00416666666666667
+    ],
+    "source_crs": "EPSG:4326",
+    "source_nodata": -32768.0,
+    "scales": [
+      1.0
+    ],
+    "offsets": [
+      0.0
+    ],
+    "tags": {
+      "AREA_OR_POINT": "Area"
+    },
+    "subset_shape": [
+      1200,
+      1056
+    ],
+    "subset_range": [
+      0.0,
+      21640.0
+    ],
+    "md5_verified": true,
+    "sha256": "6edb13b85cdd2dc65a87dfc3f76f88e71bc4da029bba52252e5265391ea579b7"
+  }
+]

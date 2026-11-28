@@ -1,0 +1,119 @@
+{
+  "population_original_values_unchanged": 38220,
+  "all_classifications_checked": 38220,
+  "values": {
+    "layout": "COG",
+    "overviews": [
+      2,
+      4
+    ]
+  },
+  "classes": {
+    "layout": "COG",
+    "overviews": [
+      2,
+      4
+    ]
+  },
+  "portrayal": {
+    "layout": "COG",
+    "overviews": [
+      2,
+      4
+    ]
+  },
+  "/cog/info": {
+    "status": 200,
+    "bytes": 442,
+    "seconds": 0.05238429199999928
+  },
+  "/cog/tiles/WebMercatorQuad/7/107/55.png?resampling=nearest": {
+    "status": 200,
+    "bytes": 3972,
+    "seconds": 0.09850541599996632
+  },
+  "/api/point?lon=121.565&lat=25.033": {
+    "status": 200,
+    "bytes": 332,
+    "seconds": 0.037768625000012435,
+    "result": {
+      "valid": true,
+      "population": 42192.26105117798,
+      "radiance": 102.09996795654297,
+      "class_id": 9,
+      "row": 170,
+      "col": 416,
+      "corners": [
+        [
+          121.55935107493501,
+          25.030873950874845
+        ],
+        [
+          121.56995649729365,
+          25.030873950874845
+        ],
+        [
+          121.57511817999922,
+          25.039271813091833
+        ],
+        [
+          121.56451230734984,
+          25.039271813091833
+        ],
+        [
+          121.55935107493501,
+          25.030873950874845
+        ]
+      ],
+      "year": 2020
+    }
+  },
+  "/api/point?lon=121.23&lat=25.08": {
+    "status": 200,
+    "bytes": 330,
+    "seconds": 0.00808091700002933,
+    "result": {
+      "valid": true,
+      "population": 3430.518480490893,
+      "radiance": 106.85929870605469,
+      "class_id": 9,
+      "row": 165,
+      "col": 382,
+      "corners": [
+        [
+          121.22451972413462,
+          25.072865446680776
+        ],
+        [
+          121.23512739999427,
+          25.072865446680776
+        ],
+        [
+          121.24028547612922,
+          25.08126440172605
+        ],
+        [
+          121.22967734895482,
+          25.08126440172605
+        ],
+        [
+          121.22451972413462,
+          25.072865446680776
+        ]
+      ],
+      "year": 2020
+    }
+  },
+  "browser": {
+    "browser": "Chrome",
+    "overview": true,
+    "Kaohsiung_and_Taoyuan_presets": true,
+    "map_point_query": true,
+    "legend_class_focus_528_cells": true,
+    "scatter_to_map_selected_population": 1777,
+    "scatter_to_map_selected_radiance": 6.08,
+    "clear_class_focus": true,
+    "screenshots_saved": true,
+    "mobile_tested": false
+  }
+}

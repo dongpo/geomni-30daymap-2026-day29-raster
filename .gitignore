@@ -1,0 +1,5 @@
+__pycache__/
+.venv/
+video/frames/
+source/lights-global-2020.tif
+*.part

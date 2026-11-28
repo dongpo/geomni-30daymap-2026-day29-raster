@@ -1,0 +1,64 @@
+Day29 Raster｜人住的臺灣，與夜晚發亮的臺灣
+2026-11-28 本機審圖版；未公開。v3 取代地形選題，舊版保留。
+
+一、這張圖表達什麼
+同一個 1 km² 等積格網同時編碼2020居住人口與2020年度夜間輻亮度。
+暖色表示人口分級高於燈光分級，藍色表示燈光分級高於人口分級，紫色表示兩者同為中／高級別。
+本次極端人口高燈光低類別0格；人口高燈光中528格。不得製造不存在的極端對比。
+九色均為兩個變數的組合，並不是兩者的除法，也不是經濟、效率、用電量或人流指標。
+人口分級：<100、100–<1000、≥1000人／格。
+輻亮度分級：<1、1–<10、≥10 nW/cm²/sr。
+這是本圖明示的固定閱讀門檻，並非官方高低標準。中間六類仍保留原始數值。
+圖例黑點僅標出選中類別的位置，不新增資料；分布圖兩軸是 log10(1+值)。
+
+二、人口
+European Commission / JRC GHS-POP R2023A，2020估計期，原生Mollweide等積1公里。
+https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php
+https://jrc-ghsl.s3.eu-central-1.amazonaws.com/ghs-pop/r2023a/54009/1000m/2020/GHS_POP_E2020_GLOBE_R2023A_54009_1000_V1_0.tif
+人口是普查等資料經模型分配至格網的居住人口，不是逐屋調查，也不是夜間即時人數。
+保留人口原格與每格人數，不用雙線性內插人口，不將人口平均值當總人數。
+原始NoData=-200；0與NoData分開。
+授權：CC BY 4.0，出處說明 https://human-settlement.emergency.copernicus.eu/GHSLhowToCite.php
+
+三、夜光
+Earth Observation Group, Colorado School of Mines 年度VNL V2，透過Tom Hengl / OpenGeoHub發布的衍生COG取得。
+https://zenodo.org/records/17057876 DOI:10.5281/zenodo.17057876，v0.3，2025-09-04。
+使用檔：nightlights.average_viirs.v21_m_500m_s_20200101_20201231_go_epsg4326_v20250904.tif
+原站MD5：2e2756b276a293dc4c2932c9ccb1f7e4；下載後必須完全一致才處理。
+原生15角秒（約500公尺級，經度方向隨緯度改變），EPSG:4326，int16，NoData=-32768。
+依發布者說明0–200轉成0–2000的儲存尺度，本圖除10恢復輻亮度；GeoTIFF本身scale=1，不能只看scale欄位。
+發布者將2000–2011年外推；本圖2020屬2012–2024觀測產品時段，不採歷史外推年份。這不代表直接使用未處理的原始衛星輻射值。
+來源R程式使用 average_masked 產品。背景已處理；0不代表現場毫無光源，也不能排除遮罩及偵測限制。
+此衍生包未提供逐格有效觀測數、誤差或完整2020轉檔步驟。不能在本圖辨認所有背景零值的成因，也不能保證保留超出發布者0–200說明範圍的原始極亮值。
+非NASA Black Marble，非2026年現況，不能用此圖判定某一夜是否停電。
+CC BY4.0；Source: EOG, Colorado School of Mines；衍生轉檔Tom Hengl / OpenGeoHub。
+產品說明 https://eogdata.mines.edu/products/vnl/
+授權 https://eogdata.mines.edu/files/EOG_products_CC_License.pdf
+方法 Elvidge et al. (2021), https://doi.org/10.3390/rs13050922
+
+四、尺度與涵蓋
+共同格網直接採人口來源Mollweide 1km，不為了畫面平滑改變數值。
+以GDAL/rasterio average將夜光有效像元彙整到人口格；忽略NoData，不以0補缺。
+全圖涵蓋臺灣本島、澎湖、金門、馬祖及範圍內附屬島嶼；不含南海遠島。
+採內政部國土測繪中心縣市界線與格網相交選取，包含海岸相交格。統計是整格人口與平均輻亮度，不是只計陸地交集；邊界格不能解讀為精確行政人口。
+海域不作比較；細小島嶼仍受1km格網與來源遮罩限制。未用陸域外無資料推論海上無燈。
+縣市界線沿用Day19已保存版本，僅定位/篩選；政府資料開放授權條款第1版，非2020行政界時序比較。
+原件、裁切資料、SHA256、來源API回應均保留於source；實測涵蓋與分布見data/summary.json。
+
+五、真實技術鏈
+GeoTIFF數值→共同格網與九類→Mapnik RasterColorizer實際渲染RGBA→COG→TiTiler依縮放提供PNG圖磚→Leaflet互動。
+values.cog.tif保留人口/輻亮度兩個數值band；classes.cog.tif保留分類；portrayal.cog.tif保留Mapnik圖面。
+分類與圖面COG概覽採nearest，避免平均混出不存在的類別。點選永遠查1km數值格，不讀低解析度概覽。
+縮小時小格可能被圖面概覽抽樣省略，不能以螢幕像素計算類別面積；各類統計均從全解析度資料計算。
+分布圖每點一格，點選重疊點只選其中一格，不宣稱唯一地點。
+
+六、不能據此下的結論
+夜光高人口低可能涉及產業、交通或其他照明；本圖沒有核對土地使用，不能將每格直接命名為工業區。
+人口和燈光並非可互換的代理。不能由顏色推論居民收入、繁榮程度、光害健康影響或浪費能源。
+模型人口與衛星年度衍生夜光皆有誤差，兩者位置對齊不等於逐建物真值。
+
+七、重現
+使用work/day29-env；套件清單見requirements-lock.txt。
+取得scripts/acquire.py所列來源並核對MD5，執行scripts/build.py。
+work/day29-env/bin/uvicorn server:app --app-dir outputs/day29-population-lights-v3/scripts --host 127.0.0.1 --port 8798
+本版需TiTiler服務，並非把HTML放GitHub Pages就能運作；尚未部署公開服務。
