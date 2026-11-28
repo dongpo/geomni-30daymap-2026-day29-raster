@@ -1,0 +1,19 @@
+#30DayMapChallenge 2026｜Day29 — Raster
+人住的臺灣，與夜晚發亮的臺灣
+
+夜晚亮起來的地方，就是人住得多的地方嗎？
+
+這次把2020年的居住人口與夜間燈光，放進同一張地圖。每格一平方公里，顏色同時表達兩個數值：人口級別高於燈光級別偏暖色，反過來偏藍，兩者皆高則偏紫。讀者不必來回切換圖層，就能尋找兩種分布的重合與差異，再點格子查數值。
+
+Raster的價值，在於每個像元不只是一個顏色，也是能對齊、計算與比較的地理單位。人口保留每格人數，燈光則彙整為平均輻亮度；單位不同，不能直接相除當成城市效率。
+
+人口來自模型分配，夜光來自衛星觀測的年度衍生產品。地圖提供的是比較線索：明亮不等於人口密集，也不能直接推論繁榮、用電量或光害。
+
+資料：European Commission/JRC GHSL；EOG, Colorado School of Mines；Tom Hengl/OpenGeoHub。
+技術：COG、TiTiler、Mapnik、GDAL/rasterio、Leaflet。
+附上35秒實際操作影片，展示全臺對照、放大查值與分布圖連動。
+
+🗺️ 互動地圖：https://dongpo.github.io/geomni-30daymap-2026-day29-raster/
+💻 程式與資料：https://github.com/dongpo/geomni-30daymap-2026-day29-raster
+
+#30DayMapChallenge #Raster #GIS #Geomni

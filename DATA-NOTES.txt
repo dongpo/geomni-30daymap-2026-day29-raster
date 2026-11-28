@@ -1,5 +1,5 @@
 Day29 Raster｜人住的臺灣，與夜晚發亮的臺灣
-2026-11-28 本機審圖版；未公開。v3 取代地形選題，舊版保留。
+2026-11-28 經本人授權公開地圖、影片、資料與程式；貼文仍待審。v3 取代地形選題，舊版保留。
 
 一、這張圖表達什麼
 同一個 1 km² 等積格網同時編碼2020居住人口與2020年度夜間輻亮度。
@@ -62,3 +62,9 @@ values.cog.tif保留人口/輻亮度兩個數值band；classes.cog.tif保留分�
 取得scripts/acquire.py所列來源並核對MD5，執行scripts/build.py。
 work/day29-env/bin/uvicorn server:app --app-dir outputs/day29-population-lights-v3/scripts --host 127.0.0.1 --port 8798
 本版需TiTiler服務，並非把HTML放GitHub Pages就能運作；尚未部署公開服務。
+
+八、GitHub Pages 展示
+線上使用本機TiTiler實際輸出的z6–11 PNG圖磚；超過z11只放大既有像元，不增加資料解析度。
+點查以相同COG完整精度數值與Mollweide座標公式在瀏覽器查詢；不依螢幕顏色反推數值。
+Pages沒有執行Python/TiTiler後端；server-index.html與scripts/server.py保留原始後端模式。
+影片為35秒實際操作擷取，約17fps來源、30fps編碼，操作間有短暫停留；沒有聲音。

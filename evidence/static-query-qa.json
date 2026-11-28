@@ -1,0 +1,6 @@
+{
+  "cells_checked": 38220,
+  "all_ids_match": true,
+  "roundtrip_max_error_m": 5.587935447692871e-9,
+  "method": "Browser query functions executed without browser; all centers independently matched stored raster row/column IDs."
+}

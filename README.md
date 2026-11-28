@@ -6,9 +6,15 @@
 
 [35-second operation video](video/Day29-population-lights-operation-35s.mp4) · [Data and limitations](DATA-NOTES.txt) · [Facebook draft](facebook-review-zh.txt)
 
-## Run the interactive map
+## Public interactive map
 
-This is a **TiTiler-backed application**, not a standalone HTML file. GitHub itself does not execute this Python backend. The supplied COGs let you run the map without downloading global sources again.
+https://dongpo.github.io/geomni-30daymap-2026-day29-raster/
+
+Pages uses actual TiTiler-exported PNG tiles and the same full-precision grid values for browser point queries. It does **not** run TiTiler or Python on GitHub Pages. The full backend is retained below.
+
+## Run the original TiTiler-backed map
+
+The original application is **TiTiler-backed**. GitHub Pages serves its explicitly exported static edition. The supplied COGs let you run the map without downloading global sources again.
 
 ```sh
 python3 -m venv .venv
