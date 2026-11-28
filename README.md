@@ -32,7 +32,7 @@ Open http://127.0.0.1:8798/ . Environment was tested on macOS ARM; cross-platfor
 - `data/classes.cog.tif`: nine bivariate classes; class10 marks missing inputs.
 - `data/portrayal.cog.tif`: actual Mapnik-rendered RGBA; TiTiler serves it.
 - `scripts/acquire.py`, `scripts/build.py`: acquisition and reproducible processing. The79MB global nightlight source is linked in the acquisition code, retained locally, omitted from Git.
-- `scripts/verify.py`: checked all38,220 population/class values and local HTTP endpoints. Run from the original project layout or adjust its output paths for a standalone checkout.
+- `scripts/verify.py`: checked all38,220 population/class values and local HTTP endpoints. Run with the local backend on port8798.
 
 Population bins: <100,100–<1000,≥1000 people/cell. Radiance bins: <1,1–<10,≥10nW/cm²/sr. These are explicit display choices, not official urban thresholds. The extreme high-population/low-light class has zero cells; it is not fabricated to create contrast.
 
@@ -47,3 +47,5 @@ GHSL: European Commission/JRC, R2023A, CC BY4.0. Nightlights: Source: EOG, Color
 Real browser screenshots captured during actual UI operations, timestamped and encoded into35seconds.1680×857 content retained without stretching; caption/padding band gives1680×922. Capture≈17fps, encoded30fps; short pauses during UI operations. No audio because the map has no sound. Capture frames are retained locally; selected frames/contact sheet and action log accompany the video.
 
 Map and text remain user-review drafts. No Facebook posting was performed.
+
+To re-export tiles: `python scripts/export_pages.py --server http://127.0.0.1:8798 --output pages-export`. This exports data/tiles; retain the provided static index and adapter when assembling a complete Pages package.

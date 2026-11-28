@@ -61,7 +61,7 @@ values.cog.tif保留人口/輻亮度兩個數值band；classes.cog.tif保留分�
 使用work/day29-env；套件清單見requirements-lock.txt。
 取得scripts/acquire.py所列來源並核對MD5，執行scripts/build.py。
 work/day29-env/bin/uvicorn server:app --app-dir outputs/day29-population-lights-v3/scripts --host 127.0.0.1 --port 8798
-本版需TiTiler服務，並非把HTML放GitHub Pages就能運作；尚未部署公開服務。
+原本的即時圖磚模式需TiTiler服務；Pages使用下節說明的靜態匯出版，並未部署公開Python服務。
 
 八、GitHub Pages 展示
 線上使用本機TiTiler實際輸出的z6–11 PNG圖磚；超過z11只放大既有像元，不增加資料解析度。

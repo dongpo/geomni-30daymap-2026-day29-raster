@@ -1,7 +1,10 @@
 from pathlib import Path
 import concurrent.futures,json,math,time,urllib.request,hashlib,shutil
 import rasterio
-P=Path(__file__).resolve().parents[1];Q=Path('work/day29-github').resolve();start=time.perf_counter()
+import argparse
+P=Path(__file__).resolve().parents[1]
+ap=argparse.ArgumentParser();ap.add_argument('--output',default=str(P/'pages-export'));ap.add_argument('--server',default='http://127.0.0.1:8798');args=ap.parse_args()
+Q=Path(args.output).resolve();(Q/'data').mkdir(parents=True,exist_ok=True);(Q/'evidence').mkdir(exist_ok=True);start=time.perf_counter()
 cells=json.loads((P/'data/cells.json').read_text());tiles=set()
 # Tile cover from all land-intersecting grid extents, including missing cells and edge corners.
 from pyproj import Transformer
@@ -25,7 +28,7 @@ for z in range(6,12):
 def get(t):
  z,x,y=t;f=Q/f'tiles/{z}/{x}/{y}.png';f.parent.mkdir(parents=True,exist_ok=True)
  if not f.exists():
-  url=f'http://127.0.0.1:8799/cog/tiles/WebMercatorQuad/{z}/{x}/{y}.png?resampling=nearest'
+  url=f'{args.server}/cog/tiles/WebMercatorQuad/{z}/{x}/{y}.png?resampling=nearest'
   for attempt in range(3):
    try:
     with urllib.request.urlopen(url,timeout=30) as r:b=r.read()
